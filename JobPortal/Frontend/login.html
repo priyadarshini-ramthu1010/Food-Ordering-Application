@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Opportunity Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="login-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Hub</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="jobs.html" class="nav-link">Search Jobs</a>
+      <a href="applications.html" class="nav-link">Track Status</a>
+      <a href="interviews.html" class="nav-link">Interviews</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in">
+    <div class="auth-wrapper">
+      <div class="card">
+        <div class="page-header" style="margin-bottom: 24px;">
+          <h2>Access Your Portal</h2>
+          <p>Select your system role to log into your custom space</p>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-role">System Role</label>
+            <select id="login-role" class="form-input" required>
+              <option value="candidate">Job Seeker / Candidate</option>
+              <option value="employer">Company Recruiter (Employer)</option>
+              <option value="admin">Platform Administrator</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="login-email">Registered Email</label>
+            <input type="email" id="login-email" class="form-input" placeholder="e.g. rahul@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn">Sign In</button>
+        </form>
+        <div class="toggle-links">
+          Don't have an account? <a href="register.html">Register Here</a>
+        </div>
+        <div style="margin-top: 15px; font-size: 0.8rem; color: var(--text-secondary); text-align: center; border-top: 1px solid var(--border-color); padding-top: 15px;">
+          💡 <strong>Demo Credentials:</strong><br>
+          Admin: <code>admin@jobportal.com</code> / <code>admin123</code><br>
+          Candidate: <code>rahul@gmail.com</code> / <code>rahul123</code><br>
+          Employer: <code>hr@infosys.com</code> (verifies email only)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

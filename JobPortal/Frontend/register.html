@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Us | Opportunity Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="register-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Hub</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="jobs.html" class="nav-link">Search Jobs</a>
+      <a href="applications.html" class="nav-link">Track Status</a>
+      <a href="interviews.html" class="nav-link">Interviews</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in">
+    <div class="auth-wrapper" style="max-width: 600px;">
+      <div class="card">
+        <div class="page-header" style="margin-bottom: 24px;">
+          <h2>Create Your Account</h2>
+          <p>Register as a candidate to find work, or as an employer to hire talent</p>
+        </div>
+        <form id="register-form">
+          <div class="form-group">
+            <label for="register-role">Register As</label>
+            <select id="register-role" class="form-input" required>
+              <option value="candidate">Job Seeker (Candidate)</option>
+              <option value="employer">Organization recruiter (Employer)</option>
+            </select>
+          </div>
+
+          <!-- Common Fields -->
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" class="form-input" placeholder="e.g. user@domain.com" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Contact Phone</label>
+            <input type="tel" id="reg-phone" class="form-input" placeholder="e.g. 9876543210" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Secure Password</label>
+            <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required>
+          </div>
+
+          <!-- Candidate Only Fields -->
+          <div id="candidate-only-fields" class="animate-fade-in">
+            <div class="form-group">
+              <label for="reg-fullname">Full Name</label>
+              <input type="text" id="reg-fullname" class="form-input" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-qualification">Educational Qualification</label>
+              <input type="text" id="reg-qualification" class="form-input" placeholder="e.g. B.Tech CSE" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-skills">Core Skills (Comma separated)</label>
+              <input type="text" id="reg-skills" class="form-input" placeholder="e.g. Python, Django, JavaScript" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-experience">Years of Experience</label>
+              <input type="number" id="reg-experience" class="form-input" placeholder="e.g. 2" min="0" required>
+            </div>
+          </div>
+
+          <!-- Employer Only Fields -->
+          <div id="employer-only-fields" class="animate-fade-in" style="display: none;">
+            <div class="form-group">
+              <label for="reg-companyname">Company Name</label>
+              <input type="text" id="reg-companyname" class="form-input" placeholder="e.g. Infosys">
+            </div>
+            <div class="form-group">
+              <label for="reg-hrname">HR Coordinator Name</label>
+              <input type="text" id="reg-hrname" class="form-input" placeholder="e.g. Priya Reddy">
+            </div>
+            <div class="form-group">
+              <label for="reg-location">Corporate Location</label>
+              <input type="text" id="reg-location" class="form-input" placeholder="e.g. Bangalore">
+            </div>
+            <div class="form-group">
+              <label for="reg-industry">Industry Type</label>
+              <input type="text" id="reg-industry" class="form-input" placeholder="e.g. Information Technology">
+            </div>
+          </div>
+
+          <button type="submit" class="btn">Register Profile</button>
+        </form>
+        <div class="toggle-links">
+          Already registered? <a href="login.html">Sign In Here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

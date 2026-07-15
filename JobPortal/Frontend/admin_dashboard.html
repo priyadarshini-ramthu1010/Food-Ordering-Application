@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard Console | Opportunity Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="admin-dashboard-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Hub</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="jobs.html" class="nav-link">Search Jobs</a>
+      <a href="applications.html" class="nav-link">Track Status</a>
+      <a href="interviews.html" class="nav-link">Interviews</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in">
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div>
+        <h2>System Administration Desk</h2>
+        <p>Full database CRUD access to manage candidate profiles, employer corporations, vacancies, applications, and schedules.</p>
+      </div>
+      <span class="profile-tag" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">
+        Administrator
+      </span>
+    </div>
+
+    <div class="dashboard-layout">
+      <!-- Sidebar navigation controls -->
+      <div class="sidebar">
+        <div class="sidebar-profile">
+          <div class="company-logo-placeholder" style="margin: 0 auto 10px auto; font-size: 2rem;">⚙️</div>
+          <h4 style="margin-top: 5px;">Admin Console</h4>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-btn active" data-target="admin-panel-candidates">👨‍💻 Candidates (<span id="stat-admin-candidates">0</span>)</div>
+          <div class="sidebar-btn" data-target="admin-panel-employers">🏢 Employers (<span id="stat-admin-employers">0</span>)</div>
+          <div class="sidebar-btn" data-target="admin-panel-jobs">💼 Job Openings (<span id="stat-admin-jobs">0</span>)</div>
+          <div class="sidebar-btn" data-target="admin-panel-applications">📁 Applications (<span id="stat-admin-applications">0</span>)</div>
+          <div class="sidebar-btn" data-target="admin-panel-interviews">📅 Interviews Scheduled (<span id="stat-admin-interviews">0</span>)</div>
+        </div>
+      </div>
+
+      <!-- Main Panel Workspace -->
+      <div class="main-content">
+        
+        <!-- Panel 1: Candidates Management -->
+        <div id="admin-panel-candidates" class="console-panel active">
+          <div class="card">
+            <h3>Manage Candidates Database</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Review and delete registered job seeker profiles</p>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Qualification</th>
+                    <th>Experience</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-candidates-table">
+                  <tr>
+                    <td colspan="7" class="no-data">Loading candidates...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Employers Management -->
+        <div id="admin-panel-employers" class="console-panel">
+          <div class="card">
+            <h3>Manage Employers Directory</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Review corporate profiles and HR contact directories</p>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Company Name</th>
+                    <th>HR Coordinator</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Location</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-employers-table">
+                  <tr>
+                    <td colspan="7" class="no-data">Loading employers...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Jobs Management -->
+        <div id="admin-panel-jobs" class="console-panel">
+          <div class="card">
+            <h3>Manage Job Vacancies</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Review and remove published company openings</p>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Position Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Type</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-jobs-table">
+                  <tr>
+                    <td colspan="7" class="no-data">Loading jobs list...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Applications Management -->
+        <div id="admin-panel-applications" class="console-panel">
+          <div class="card">
+            <h3>Manage Job Applications</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Monitor and prune application records</p>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Candidate</th>
+                    <th>Company</th>
+                    <th>Position</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-applications-table">
+                  <tr>
+                    <td colspan="6" class="no-data">Loading applications database...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 5: Interviews Management -->
+        <div id="admin-panel-interviews" class="console-panel">
+          <div class="card">
+            <h3>Manage Scheduled Interviews</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Prune and monitor candidate interview schedules</p>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Candidate</th>
+                    <th>Company</th>
+                    <th>Date</th>
+                    <th>Mode</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-interviews-table">
+                  <tr>
+                    <td colspan="7" class="no-data">Loading interviews list...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

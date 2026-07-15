@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Jobs | Opportunity Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="jobs-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Hub</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="jobs.html" class="nav-link active">Search Jobs</a>
+      <a href="applications.html" class="nav-link">Track Status</a>
+      <a href="interviews.html" class="nav-link">Interviews</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header" style="text-align: left; margin-bottom: 30px;">
+      <h1>Explore Job Openings</h1>
+      <p>Filter by job types or search for roles, companies, and locations in real-time</p>
+    </div>
+
+    <!-- Search Controls -->
+    <div class="search-bar-row">
+      <input type="text" id="job-search-input" class="form-input" placeholder="Search by role, company, or city...">
+      <select id="job-type-filter" class="form-input">
+        <option value="All">All Job Types</option>
+        <option value="Full Time">Full Time</option>
+        <option value="Part Time">Part Time</option>
+        <option value="Internship">Internship</option>
+        <option value="Remote">Remote</option>
+      </select>
+    </div>
+
+    <!-- Catalog Grid -->
+    <div id="jobs-catalog-grid" class="grid-3 animate-fade-in">
+      <!-- Managed dynamically by script.js -->
+      <p class="no-data">Fetching job openings catalog...</p>
+    </div>
+  </div>
+
+  <!-- Apply Modal Overlay -->
+  <div id="apply-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Submit Your Job Application</h3>
+        <button onclick="closeApplyModal()" class="modal-close">✕</button>
+      </div>
+      <form onsubmit="submitJobApplication(event)">
+        <div class="form-group">
+          <label>Your Full Name</label>
+          <input type="text" id="modal-candidate-name" class="form-input" readonly>
+        </div>
+        <div class="form-group">
+          <label>Target Company</label>
+          <input type="text" id="modal-company-name" class="form-input" readonly>
+        </div>
+        <div class="form-group">
+          <label>Applied Position</label>
+          <input type="text" id="modal-job-title" class="form-input" readonly>
+        </div>
+        <div class="form-group">
+          <label for="modal-resume-file">Resume Filename (Resume Upload Field)</label>
+          <!-- Text field representing resume upload for easy local simulation -->
+          <input type="text" id="modal-resume-file" class="form-input" placeholder="e.g. rahul_resume.pdf" required>
+        </div>
+        <button type="submit" class="btn btn-success" style="margin-top: 15px;">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Workspace | Opportunity Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="employer-dashboard-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Hub</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="jobs.html" class="nav-link">Search Jobs</a>
+      <a href="applications.html" class="nav-link">Track Status</a>
+      <a href="interviews.html" class="nav-link">Interviews</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Welcome Banner -->
+    <div class="welcome-banner animate-fade-in">
+      <div>
+        <h2>Recruiter Desk: <span id="dash-emp-company">Company Name</span></h2>
+        <p>Post open roles, manage applicants, schedule interview processes, and recruit elite candidates.</p>
+      </div>
+      <span class="profile-tag">Employer Desk</span>
+    </div>
+
+    <div class="dashboard-layout animate-fade-in">
+      <!-- Sidebar Menu -->
+      <div class="sidebar">
+        <div class="sidebar-profile">
+          <div class="company-logo-placeholder" style="margin:0 auto 10px auto; font-size:2rem;">🏢</div>
+          <h4 style="margin-top: 5px;">Recruiter Console</h4>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-btn active" data-target="panel-employer-profile">👤 Company Details</div>
+          <div class="sidebar-btn" data-target="panel-employer-postings">💼 Postings & Jobs (<span id="stat-emp-jobs">0</span>)</div>
+          <div class="sidebar-btn" data-target="panel-employer-applicants">📁 Received Applications (<span id="stat-emp-applications">0</span>)</div>
+          <div class="sidebar-btn" data-target="panel-employer-interviews">📅 Interviews Scheduled (<span id="stat-emp-interviews">0</span>)</div>
+        </div>
+      </div>
+
+      <!-- Main Panel Workspace -->
+      <div class="main-content">
+        <!-- Panel 1: Company Profile -->
+        <div id="panel-employer-profile" class="console-panel active">
+          <div class="card">
+            <h3>Company Corporate Details</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Corporate directory information logged in database</p>
+            <div class="company-details-list">
+              <div class="detail-row">
+                <span class="detail-label">HR Coordinator:</span>
+                <span class="detail-value" id="dash-emp-hr">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Contact Email:</span>
+                <span class="detail-value" id="dash-emp-email">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Office Location:</span>
+                <span class="detail-value" id="dash-emp-location">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Industry Sector:</span>
+                <span class="detail-value" id="dash-emp-industry">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Posted Jobs -->
+        <div id="panel-employer-postings" class="console-panel">
+          <div class="card" style="margin-bottom: 24px;">
+            <h3>Post an Open Job Position</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Create a new vacancy entry in database</p>
+            <form id="post-job-form">
+              <div class="form-group">
+                <label for="post-job-title">Job Title / Designation</label>
+                <input type="text" id="post-job-title" class="form-input" placeholder="e.g. Python Full Stack Developer" required>
+              </div>
+              <div class="form-group">
+                <label for="post-job-loc">Location</label>
+                <input type="text" id="post-job-loc" class="form-input" placeholder="e.g. Bangalore" required>
+              </div>
+              <div class="form-group">
+                <label for="post-job-type">Job Type</label>
+                <select id="post-job-type" class="form-input" required>
+                  <option value="Full Time">Full Time</option>
+                  <option value="Part Time">Part Time</option>
+                  <option value="Internship">Internship</option>
+                  <option value="Remote">Remote</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="post-job-exp">Required Experience (in years)</label>
+                <input type="number" id="post-job-exp" class="form-input" placeholder="e.g. 2" min="0" required>
+              </div>
+              <div class="form-group">
+                <label for="post-job-salary">Salary (₹ per annum)</label>
+                <input type="number" id="post-job-salary" class="form-input" placeholder="e.g. 800000" required>
+              </div>
+              <div class="form-group">
+                <label for="post-job-date">Application Deadline</label>
+                <input type="date" id="post-job-date" class="form-input" required>
+              </div>
+              <button type="submit" class="btn btn-success">Publish Job Opening</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Active Open Openings</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Open positions currently running</p>
+            <div id="emp-posted-jobs-list">
+              <p class="no-data">Fetching posted jobs...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Received Applications -->
+        <div id="panel-employer-applicants" class="console-panel">
+          <div class="card">
+            <h3>Applications Received</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">List of candidates who applied. Update application status below.</p>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Candidate</th>
+                    <th>Position</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Resume</th>
+                  </tr>
+                </thead>
+                <tbody id="emp-applications-table">
+                  <tr>
+                    <td colspan="5" class="no-data">Fetching candidate applications...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Interviews Scheduled -->
+        <div id="panel-employer-interviews" class="console-panel">
+          <!-- Schedule form -->
+          <div class="card" style="margin-bottom: 24px;">
+            <h3>Schedule New Candidate Interview</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Create an interview schedule in database</p>
+            <form id="schedule-interview-form">
+              <div class="form-group">
+                <label for="iv-cand-name">Candidate Name</label>
+                <input type="text" id="iv-cand-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+              </div>
+              <div class="form-group">
+                <label for="iv-date">Interview Date</label>
+                <input type="date" id="iv-date" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label for="iv-time">Interview Time</label>
+                <input type="time" id="iv-time" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label for="iv-mode">Interview Mode</label>
+                <select id="iv-mode" class="form-input" required>
+                  <option value="Online">Online</option>
+                  <option value="Offline">Offline</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-success">Schedule Appointment</button>
+            </form>
+          </div>
+
+          <!-- Schedule list -->
+          <div class="card">
+            <h3>Current Scheduled Interviews</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Calendar updates for scheduled candidate evaluations</p>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Candidate</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Mode</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="emp-interviews-table">
+                  <tr>
+                    <td colspan="5" class="no-data">Fetching interview logs...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

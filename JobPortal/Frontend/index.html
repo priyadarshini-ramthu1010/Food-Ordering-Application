@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opportunity Hub | Job Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="home-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Hub</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="jobs.html" class="nav-link">Search Jobs</a>
+      <a href="applications.html" class="nav-link">Track Status</a>
+      <a href="interviews.html" class="nav-link">Interviews</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="home-hero">
+    <h1>Find Your Next Dream Career</h1>
+    <p>Connecting elite candidates with top industries worldwide. Search jobs, apply instantly, and track interviews in real time.</p>
+    <div class="search-bar-row" style="max-width: 600px; margin: 0 auto;">
+      <a href="jobs.html" class="btn" style="padding: 14px 40px; font-size: 1.1rem; width: auto; margin: 0 auto;">Explore Live Openings ➔</a>
+    </div>
+  </div>
+
+  <div class="container animate-fade-in">
+    <!-- Featured Companies Section -->
+    <section class="featured-companies">
+      <div class="page-header" style="text-align: left; margin-bottom: 24px;">
+        <h2>Featured Organizations</h2>
+        <p style="margin: 0; font-size: 0.95rem;">Empowering hiring processes in these global industries</p>
+      </div>
+      <div class="featured-grid">
+        <div class="company-card">
+          <div class="icon">🏢</div>
+          <h4>Infosys</h4>
+          <p class="text-secondary" style="font-size: 0.85rem; margin-top: 5px;">Information Technology</p>
+        </div>
+        <div class="company-card">
+          <div class="icon">🌐</div>
+          <h4>Wipro</h4>
+          <p class="text-secondary" style="font-size: 0.85rem; margin-top: 5px;">Consulting & Services</p>
+        </div>
+        <div class="company-card">
+          <div class="icon">🚀</div>
+          <h4>SpaceX</h4>
+          <p class="text-secondary" style="font-size: 0.85rem; margin-top: 5px;">Aerospace Manufacturing</p>
+        </div>
+        <div class="company-card">
+          <div class="icon">💻</div>
+          <h4>Microsoft</h4>
+          <p class="text-secondary" style="font-size: 0.85rem; margin-top: 5px;">Consumer Electronics</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Jobs Section -->
+    <section class="latest-jobs" style="margin-top: 50px;">
+      <div class="page-header" style="text-align: left; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2>Featured Job Postings</h2>
+          <p style="margin: 0; font-size: 0.95rem;">Apply directly to these fresh openings posted by vetted companies</p>
+        </div>
+        <a href="jobs.html" style="color: var(--accent-indigo); font-weight: 700; font-size: 0.95rem;">View All Openings ➔</a>
+      </div>
+      <div id="featured-jobs-grid" class="grid-3">
+        <!-- Dynamically loaded from Django REST APIs -->
+        <p class="no-data">Loading fresh job openings...</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
