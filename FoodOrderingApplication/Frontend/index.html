@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opportunity Food | Online Ordering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="home-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Food</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="orders.html" class="nav-link">Track Orders</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <div class="home-hero">
+    <h1>Hungry? Order Now!</h1>
+    <p>Discover top rated local restaurants, browse delicious menus, and track your hot meals delivered directly to your doorstep.</p>
+    <div class="search-bar-row" style="max-width: 600px; margin: 0 auto;">
+      <a href="restaurants.html" class="btn" style="padding: 14px 40px; font-size: 1.1rem; width: auto; margin: 0 auto;">Explore Restaurants ➔</a>
+    </div>
+  </div>
+
+  <div class="container animate-fade-in">
+    <!-- Featured Restaurants Section -->
+    <section style="margin-bottom: 50px;">
+      <div class="page-header" style="text-align: left; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2>Featured Restaurants</h2>
+          <p style="margin: 0; font-size: 0.95rem;">Handpicked local favorites serving high quality gourmet eats</p>
+        </div>
+        <a href="restaurants.html" style="color: var(--accent-rose); font-weight: 700; font-size: 0.95rem;">View All Restaurants ➔</a>
+      </div>
+      <div id="featured-restaurants-grid" class="grid-3">
+        <p class="no-data">Loading local restaurants...</p>
+      </div>
+    </section>
+
+    <!-- Popular Food Items Section -->
+    <section>
+      <div class="page-header" style="text-align: left; margin-bottom: 24px;">
+        <h2>Trending Dishes</h2>
+        <p style="margin: 0; font-size: 0.95rem;">Most ordered cuisines across the platform today</p>
+      </div>
+      <div id="popular-foods-grid" class="grid-3">
+        <p class="no-data">Loading trending meals...</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

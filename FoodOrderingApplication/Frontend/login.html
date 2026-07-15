@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Opportunity Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="login-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Food</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="orders.html" class="nav-link">Track Orders</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in">
+    <div class="auth-wrapper">
+      <div class="card">
+        <div class="page-header" style="margin-bottom: 24px;">
+          <h2>Access Your Profile</h2>
+          <p>Select your system role to log in</p>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-role">System Role</label>
+            <select id="login-role" class="form-input" required>
+              <option value="customer">Hungry Customer</option>
+              <option value="restaurant">Restaurant Owner / Recruiter</option>
+              <option value="admin">Site Administrator</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="login-email">Registered Email / Contact</label>
+            <input type="text" id="login-email" class="form-input" placeholder="e.g. rahul@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn">Sign In</button>
+        </form>
+        <div class="toggle-links">
+          Don't have an account? <a href="register.html">Register Here</a>
+        </div>
+        <div style="margin-top: 15px; font-size: 0.8rem; color: var(--text-secondary); text-align: center; border-top: 1px solid var(--border-color); padding-top: 15px;">
+          💡 <strong>Demo Credentials:</strong><br>
+          Admin: <code>admin@foodordering.com</code> / <code>admin123</code><br>
+          Customer: <code>rahul@gmail.com</code> / <code>rahul123</code><br>
+          Restaurant: <code>9876501234</code> (Spicy Kitchen owner)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurants Directory | Opportunity Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="restaurants-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Food</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link active">Restaurants</a>
+      <a href="orders.html" class="nav-link">Track Orders</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header" style="text-align: left; margin-bottom: 30px;">
+      <h1>Explore Local Restaurants</h1>
+      <p>Filter by cuisine style or search for restaurants in real-time</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="search-bar-row">
+      <input type="text" id="restaurant-search" class="form-input" placeholder="Search by restaurant name or city location...">
+      <select id="cuisine-filter" class="form-input">
+        <option value="All">All Cuisines</option>
+        <option value="South Indian">South Indian</option>
+        <option value="Italian Pizza">Italian Pizza</option>
+        <option value="North Indian">North Indian</option>
+        <option value="Chinese">Chinese</option>
+      </select>
+    </div>
+
+    <!-- Restaurants Grid -->
+    <div id="restaurants-grid" class="grid-3 animate-fade-in">
+      <p class="no-data">Fetching restaurant directories...</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

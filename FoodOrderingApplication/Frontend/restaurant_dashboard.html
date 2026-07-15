@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Panel | Opportunity Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="restaurant-dashboard-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Food</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="orders.html" class="nav-link">Track Orders</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Welcome Banner -->
+    <div class="welcome-banner animate-fade-in">
+      <div>
+        <h2>Restaurant Desk: <span id="dash-rest-name">Store Name</span></h2>
+        <p>Post food recipes to the menu, adjust stocks, and manage cooking/delivery schedules.</p>
+      </div>
+      <span class="profile-tag">Store Console</span>
+    </div>
+
+    <div class="dashboard-layout animate-fade-in">
+      <!-- Sidebar Menu -->
+      <div class="sidebar">
+        <div class="sidebar-profile">
+          <div class="company-logo-placeholder" style="margin:0 auto 10px auto; font-size:2rem;">🍳</div>
+          <h4 style="margin-top: 5px;">Recruiter Dashboard</h4>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-btn active" data-target="panel-restaurant-profile">👤 Restaurant Details</div>
+          <div class="sidebar-btn" data-target="panel-restaurant-foods">🍴 Menu Builder (<span id="stat-rest-foods">0</span>)</div>
+          <div class="sidebar-btn" data-target="panel-restaurant-orders">🛍️ Customer Orders (<span id="stat-rest-pending">0</span>)</div>
+        </div>
+      </div>
+
+      <!-- Main Panel Workspace -->
+      <div class="main-content">
+        <!-- Panel 1: Profile Details -->
+        <div id="panel-restaurant-profile" class="console-panel active">
+          <!-- Stats Row -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon">🍴</div>
+              <div class="stat-info">
+                <h3 id="stat-rest-foods-sub">0</h3>
+                <span>Food Items</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🍳</div>
+              <div class="stat-info">
+                <h3 id="stat-rest-pending-sub">0</h3>
+                <span>Pending Orders</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🎁</div>
+              <div class="stat-info">
+                <h3 id="stat-rest-completed">0</h3>
+                <span>Completed Orders</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>My Restaurant Specifications</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Corporate directory information logged in database</p>
+            <div class="company-details-list">
+              <div class="detail-row">
+                <span class="detail-label">Owner Coordinator:</span>
+                <span class="detail-value" id="dash-rest-owner">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Cuisine Style:</span>
+                <span class="detail-value" id="dash-rest-cuisine">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Location:</span>
+                <span class="detail-value" id="dash-rest-location">-</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">Contact Contact:</span>
+                <span class="detail-value" id="dash-rest-contact">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Food Menu list & creator -->
+        <div id="panel-restaurant-foods" class="console-panel">
+          <div class="card" style="margin-bottom: 24px;">
+            <h3>Add Food Item to Menu</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Add a new meal recipe entry to the database</p>
+            <form id="post-food-form">
+              <div class="form-group">
+                <label for="post-food-name">Food Name</label>
+                <input type="text" id="post-food-name" class="form-input" placeholder="e.g. Chicken Biryani" required>
+              </div>
+              <div class="form-group">
+                <label for="post-food-category">Category</label>
+                <select id="post-food-category" class="form-input" required>
+                  <option value="Starter">Starter</option>
+                  <option value="Main Course">Main Course</option>
+                  <option value="Dessert">Dessert</option>
+                  <option value="Beverage">Beverage</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="post-food-price">Price (₹)</label>
+                <input type="number" id="post-food-price" class="form-input" placeholder="e.g. 299" required>
+              </div>
+              <div class="form-group">
+                <label for="post-food-avail">Stock Status</label>
+                <select id="post-food-avail" class="form-input" required>
+                  <option value="Available">Available</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-success">Publish Food Item</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Active Store Recipes</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Active recipes currently listed. Update stock status below.</p>
+            <div id="rest-menu-list">
+              <p class="no-data">Fetching menu items...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Received Customer Orders -->
+        <div id="panel-restaurant-orders" class="console-panel">
+          <div class="card">
+            <h3>Customer Orders Received</h3>
+            <p class="text-secondary" style="margin-bottom: 20px;">Manage order processing timelines and payment verification statuses</p>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Total Amount</th>
+                    <th>Delivery Status</th>
+                    <th>Payment Status</th>
+                  </tr>
+                </thead>
+                <tbody id="rest-orders-table">
+                  <tr>
+                    <td colspan="5" class="no-data">Fetching customer orders...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

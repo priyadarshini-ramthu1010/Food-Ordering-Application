@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Us | Opportunity Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="register-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Food</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="orders.html" class="nav-link">Track Orders</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in">
+    <div class="auth-wrapper" style="max-width: 600px;">
+      <div class="card">
+        <div class="page-header" style="margin-bottom: 24px;">
+          <h2>Join Opportunity Food</h2>
+          <p>Register as a Customer to order meals, or as an Owner to open your digital restaurant</p>
+        </div>
+        <form id="register-form">
+          <div class="form-group">
+            <label for="register-role">Register As</label>
+            <select id="register-role" class="form-input" required>
+              <option value="customer">Hungry Customer</option>
+              <option value="restaurant">Restaurant Owner</option>
+            </select>
+          </div>
+
+          <!-- Common Fields -->
+          <div class="form-group">
+            <label for="reg-phone">Contact Phone</label>
+            <input type="tel" id="reg-phone" class="form-input" placeholder="e.g. 9876543210" required>
+          </div>
+
+          <!-- Customer Only Fields -->
+          <div id="customer-only-fields" class="animate-fade-in">
+            <div class="form-group">
+              <label for="reg-fullname">Full Name</label>
+              <input type="text" id="reg-fullname" class="form-input" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input type="email" id="reg-email" class="form-input" placeholder="e.g. rahul@gmail.com" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-address">Delivery Address</label>
+              <input type="text" id="reg-address" class="form-input" placeholder="e.g. Hyderabad" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required>
+            </div>
+          </div>
+
+          <!-- Restaurant Only Fields -->
+          <div id="restaurant-only-fields" class="animate-fade-in" style="display: none;">
+            <div class="form-group">
+              <label for="reg-restaurant-name">Restaurant Name</label>
+              <input type="text" id="reg-restaurant-name" class="form-input" placeholder="e.g. Spicy Kitchen">
+            </div>
+            <div class="form-group">
+              <label for="reg-owner-name">Owner Full Name</label>
+              <input type="text" id="reg-owner-name" class="form-input" placeholder="e.g. Anil Kumar">
+            </div>
+            <div class="form-group">
+              <label for="reg-cuisine">Cuisine Style</label>
+              <input type="text" id="reg-cuisine" class="form-input" placeholder="e.g. South Indian">
+            </div>
+            <div class="form-group">
+              <label for="reg-location">Store Location</label>
+              <input type="text" id="reg-location" class="form-input" placeholder="e.g. Hyderabad">
+            </div>
+          </div>
+
+          <button type="submit" class="btn">Register Profile</button>
+        </form>
+        <div class="toggle-links">
+          Already registered? <a href="login.html">Sign In Here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

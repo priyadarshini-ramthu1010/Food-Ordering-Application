@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Orders | Opportunity Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="orders-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Food</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="orders.html" class="nav-link active">Track Orders</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in" style="max-width: 800px;">
+    <div class="page-header" style="text-align: left; margin-bottom: 30px;">
+      <h1>Order Tracking Logs</h1>
+      <p>Monitor your active order stages and view delivery status timelines in real-time</p>
+    </div>
+
+    <!-- Active Orders list -->
+    <div id="customer-orders-list">
+      <p class="no-data">Fetching order tracking entries...</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Opportunity Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page Trigger for JS loading -->
+  <div id="cart-page-trigger" style="display: none;"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-logo">Opportunity Food</div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="orders.html" class="nav-link">Track Orders</a>
+    </div>
+    <div id="nav-auth-container" class="nav-links">
+      <!-- Managed dynamically by script.js -->
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in">
+    <div class="page-header" style="text-align: left; margin-bottom: 30px;">
+      <h1>Your Shopping Cart</h1>
+      <p>Manage items, adjust quantities, and proceed to secure payment checkout</p>
+    </div>
+
+    <div class="card" style="padding: 20px;">
+      <div class="table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Food Item</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Subtotal</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="cart-table-body">
+            <tr>
+              <td colspan="5" class="no-data">Fetching cart items...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Live Cart Calculation (Bonus Feature) -->
+      <div class="cart-total-section">
+        <div class="total-amount-row">
+          <span>Cart Subtotal:</span>
+          <span style="color:var(--accent-success)">₹<span id="cart-total-amount">0</span></span>
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <a href="checkout.html" id="checkout-nav-btn" class="btn" style="width:240px; display:none;">Proceed to Checkout ➔</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
